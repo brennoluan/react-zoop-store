@@ -1,8 +1,9 @@
 import { Routes, Route, useNavigate } from 'react-router-dom';
-import { CartProvider, useCart } from './contexts/CartContext';
+import { CartProvider } from './contexts/CartContextAdapter';
 import MainLayout from './components/layout/MainLayout';
 import { lazy, Suspense } from 'react';
 import PageLoader from './components/common/PageLoader';
+import { useCartStore } from './store/CartStore';
 
 const Home = lazy(() => import('./pages/Home'));
 const Products = lazy(() => import('./pages/Products'));
@@ -12,7 +13,7 @@ const ComponentShowcase = lazy(() => import('./pages/ComponentShowcase'));
 
 function AppContent() {
   const navigate = useNavigate();
-  const { itemCount } = useCart();
+  const itemCount = useCartStore((state) => state.getItemCount());
 
   const handleSearch = (query: string) => {
     if (query.trim()) {
