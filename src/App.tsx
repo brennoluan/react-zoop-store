@@ -1,11 +1,14 @@
 import { Routes, Route, useNavigate } from 'react-router-dom';
 import { CartProvider, useCart } from './contexts/CartContext';
 import MainLayout from './components/layout/MainLayout';
-import Home from './pages/Home/Home';
-import ComponentShowcase from './pages/ComponentShowcase';
-import Products from './pages/Products';
-import ProductDetail from './pages/ProductDetail';
-import Cart from './pages/Cart';
+import { lazy, Suspense } from 'react';
+import PageLoader from './components/common/PageLoader';
+
+const Home = lazy(() => import('./pages/Home'));
+const Products = lazy(() => import('./pages/Products'));
+const ProductDetail = lazy(() => import('./pages/ProductDetail'));
+const Cart = lazy(() => import('./pages/Cart'));
+const ComponentShowcase = lazy(() => import('./pages/ComponentShowcase'));
 
 function AppContent() {
   const navigate = useNavigate();
@@ -25,6 +28,7 @@ function AppContent() {
 
   return (
     <MainLayout cartItemCount={itemCount} onSearch={handleSearch} onCartClick={handleCartClick}>
+      <Suspense fallback={<PageLoader />} />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/products" element={<Products />} />

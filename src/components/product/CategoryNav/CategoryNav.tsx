@@ -15,7 +15,7 @@
  */
 
 import { formatCategoryName } from '../../../utils/formatters';
-import { useHorizontalScroll } from '../../../hooks/useHorizontalScrool';
+import { useHorizontalScroll } from '../../../hooks/useHorizontalScroll';
 import React from 'react';
 
 export interface Category {
