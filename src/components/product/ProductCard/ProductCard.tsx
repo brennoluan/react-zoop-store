@@ -20,6 +20,7 @@ import Rating from '../../common/Rating';
 import Button from '../../common/Button';
 import Badge from '../../common/Badge';
 import type { ProductCardProps } from './ProductCard.types';
+import OptimizedImage from '../../common/OptimizedImage';
 
 const ProductCard: React.FC<ProductCardProps> = ({
   product,
@@ -69,11 +70,12 @@ const ProductCard: React.FC<ProductCardProps> = ({
     >
       {/* Image Container */}
       <div className="relative aspect-square overflow-hidden bg-cinza-50">
-        <img
+        <OptimizedImage
           src={product.thumbnail}
           alt={product.title}
           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
-          loading="lazy"
+          aspectRatio="square"
+          priority={false}
         />
 
         {/* Discount Badge */}

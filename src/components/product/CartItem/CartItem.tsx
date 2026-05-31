@@ -7,6 +7,7 @@
 import React, { useMemo } from 'react';
 import QuantitySelector from '../../common/QuantitySelector';
 import Typography from '../../common/Typography';
+import OptimizedImage from '../../common/OptimizedImage';
 
 export interface CartItemData {
   id: number;
@@ -53,7 +54,13 @@ const CartItem: React.FC<CartItemProps> = ({ item, onQuantityChange, onRemove })
       {/* Product Image */}
       <div className="flex-shrink-0">
         <div className="w-24 h-24 rounded-lg overflow-hidden bg-cinza-50">
-          <img src={item.thumbnail} alt={item.title} className="w-full h-full object-cover" />
+          <OptimizedImage
+            src={item.thumbnail}
+            alt={item.title}
+            className="w-full h-full object-cover"
+            aspectRatio="square"
+            priority={true}
+          />
         </div>
       </div>
 
